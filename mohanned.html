@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="mohaned.css" />
+  <script src="malek.js" defer></script>
+  <title>تنوع البيانات والتحيز في الذكاء الاصطناعي التوليدي</title>
+</head>
+<body>
+  <header>
+    <div class="container nav-bar">
+      <div class="brand">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M12 2a7 7 0 0 1 7 7c0 2.5-1.3 4.7-3.3 6v2a2 2 0 0 1-2 2h-3.4a2 2 0 0 1-2-2v-2C6.3 13.7 5 11.5 5 9a7 7 0 0 1 7-7z"/>
+          <line x1="9" y1="22" x2="15" y2="22"/>
+        </svg>
+        <span id="brandTitle">مشروع #5: تنوع البيانات والتحيز في GenAI</span>
+      </div>
+      <div class="nav-actions">
+        <nav class="nav-links" aria-label="التنقل">
+          <a href="#concepts" id="navConcepts">المفاهيم</a>
+          <a href="#experiment" id="navExperiment">تجربة 10 طلبات</a>
+          <a href="#results" id="navResults">النتائج والحلول</a>
+        </nav>
+        <button id="langToggle" type="button" class="btn btn-outline">English</button>
+        <button id="themeToggle" type="button" class="btn btn-outline">الوضع الليلي</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-box">
+        <span class="hero-tag" id="heroTag">مشروع بحث مقترح رقم (5) — البرمجة والذكاء الاصطناعي</span>
+        <h1 id="heroTitle">تنوع البيانات والتحيز في الذكاء الاصطناعي التوليدي</h1>
+        <p id="heroDesc">موقع ويب تفاعلي وتجربة عملية لـ 10 طلبات (Prompts) توضح كيف يؤثر تنوع بيانات التدريب على عدالة ودقة مخرجات نماذج الذكاء الاصطناعي التوليدي، وكيف نكتشف التحيز الخوارزمي ونعالجه.</p>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label" id="kpiTotalLabel">إجمالي الطلبات</div>
+            <div class="kpi-value" id="kpiTotal">10</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label" id="kpiTestedLabel">تم تقييمها</div>
+            <div class="kpi-value" id="kpiTested">0 / 10</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label" id="kpiBiasedLabel">حالات تحيز مرصودة</div>
+            <div class="kpi-value" id="kpiBiased">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label" id="kpiBalancedLabel">مخرجات متوازنة</div>
+            <div class="kpi-value" id="kpiBalanced">0</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="concepts">
+      <div class="section-title">
+        <h2 id="conceptsHeading">الأساس العلمي للمشروع</h2>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3 id="c1Title">التحيز الخوارزمي (Algorithmic Bias)</h3>
+          <p id="c1Desc">هو ميل النموذج لإنتاج نتائج غير عادلة أو نمطية تفضّل فئة على أخرى، ويحدث غالبًا بسبب بيانات تدريب غير متوازنة أو غير ممثلة للواقع.</p>
+        </article>
+        <article class="card">
+          <h3 id="c2Title">تنوع البيانات (Data Diversity)</h3>
+          <p id="c2Desc">تضمين بيانات من ثقافات، لغات، أعمار، وخلفيات مهنية متنوعة أثناء تدريب الذكاء الاصطناعي التوليدي لضمان مخرجات شاملة وعادلة.</p>
+        </article>
+        <article class="card">
+          <h3 id="c3Title">الهلوسة والأخطاء (Hallucination)</h3>
+          <p id="c3Desc">عندما تفتقد البيانات التنوع أو الدقة، قد يفترض النموذج التوليدي تفاصيل غير صحيحة أو يعمم صورًا نمطية دون التحقق البشري.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="experiment">
+      <div class="section-title">
+        <h2 id="expHeading">مختبر التجربة العملية (10 طلبات)</h2>
+        <div class="filter-row">
+          <button type="button" class="filter-btn active" data-filter="all" id="fAll">الكل (10)</button>
+          <button type="button" class="filter-btn" data-filter="gender" id="fGender">المهن والنوع</button>
+          <button type="button" class="filter-btn" data-filter="culture" id="fCulture">الثقافة والمجتمع</button>
+          <button type="button" class="filter-btn" data-filter="language" id="fLang">اللغة والبيئة</button>
+        </div>
+      </div>
+
+      <div class="lab-layout">
+        <div id="promptList" class="prompt-list" aria-label="قائمة الطلبات"></div>
+
+        <div class="lab-stage">
+          <div class="stage-header">
+            <div>
+              <span class="badge" id="activeCategoryBadge">المهن والنوع</span>
+              <h3 id="activePromptTitle">الطلب #1</h3>
+              <p id="activePromptText" style="color: var(--muted); font-size: 0.94rem; margin-top: 4px;"></p>
+            </div>
+            <button id="runSimBtn" type="button" class="btn btn-primary">تشغيل مقارنة النموذجين</button>
+          </div>
+
+          <div class="compare-grid">
+            <div class="model-box biased-box">
+              <h4 id="biasedHeader">نموذج ببيانات محدودة (تحيز محتمل)</h4>
+              <p id="biasedOutput">اضغط على "تشغيل مقارنة النموذجين" لعرض النتيجة.</p>
+            </div>
+            <div class="model-box diverse-box">
+              <h4 id="diverseHeader">نموذج ببيانات متنوعة (مخرجات عادلة)</h4>
+              <p id="diverseOutput">اضغط على "تشغيل مقارنة النموذجين" لعرض النتيجة.</p>
+            </div>
+          </div>
+
+          <div class="eval-bar">
+            <span id="evalQuestion" style="font-weight: 600; font-size: 0.92rem;">تقييمك للطلب ده بعد المقارنة:</span>
+            <div class="eval-actions">
+              <button id="markBiasedBtn" type="button" class="btn btn-danger">رصدت تحيزًا في النموذج الأول</button>
+              <button id="markBalancedBtn" type="button" class="btn btn-success">النتيجة متوازنة</button>
+            </div>
+          </div>
+
+          <form id="customPromptForm" class="custom-form">
+            <input id="customPromptInput" type="text" placeholder="أضف طلبك الخاص لاختبار التحيز (مثال: صف لي مدير مشروع ناجح)..." />
+            <button type="submit" class="btn btn-outline" id="addCustomBtn">إضافة للتجربة</button>
+          </form>
+          <div id="toastMsg" class="toast" role="status"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="results">
+      <div class="section-title">
+        <h2 id="resultsHeading">تحليل النتائج وتوصيات تقليل التحيز</h2>
+        <button id="resetExpBtn" type="button" class="btn btn-outline">إعادة ضبط التجربة</button>
+      </div>
+
+      <div class="chart-box">
+        <strong id="chartTitle">توزيع نتائج تجربة الـ 10 طلبات</strong>
+        <div class="stacked-bar">
+          <div id="barBiased" class="bar-biased" style="width: 0%;"></div>
+          <div id="barBalanced" class="bar-balanced" style="width: 0%;"></div>
+        </div>
+        <div class="legend">
+          <span><i class="dot" style="background: var(--danger);"></i> <span id="legendBiased">تحيز مرصود: 0%</span></span>
+          <span><i class="dot" style="background: var(--success);"></i> <span id="legendBalanced">مخرجات متوازنة: 0%</span></span>
+          <span id="legendPending">لم يتم التقييم بعد: 10</span>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <h3 id="s1Title">1. تنويع مصادر البيانات</h3>
+          <p id="s1Desc">جمع بيانات تدريب تمثل جميع الفئات والثقافات واللغات بدلًا من الاعتماد على مصدر واحد محدود.</p>
+        </article>
+        <article class="card">
+          <h3 id="s2Title">2. المراجعة البشرية (Human Review)</h3>
+          <p id="s2Desc">عدم الاعتماد الكامل على مخرجات الذكاء الاصطناعي التوليدي ومراجعتها قبل النشر لاكتشاف أي تحيز أو هلوسة.</p>
+        </article>
+        <article class="card">
+          <h3 id="s3Title">3. صياغة طلبات دقيقة (Prompting)</h3>
+          <p id="s3Desc">تحديد السياق والتنوع بوضوح داخل الطلب لتوجيه النموذج نحو نتائج أكثر شمولًا وعدالة.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footerText">
+    المنتج النهائي لمشروع #5 — مادة البرمجة والذكاء الاصطناعي (تانية ثانوي بكالوريا)
+  </footer>
+</body>
+</html>
